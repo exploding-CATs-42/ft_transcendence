@@ -21,10 +21,12 @@ RUN pnpm install --frozen-lockfile
 COPY frontend/ ./frontend/
 COPY packages/ ./packages/
 
+RUN pnpm --filter @exploding-cats/game-core build
+RUN pnpm --filter @exploding-cats/contracts build
 RUN pnpm --filter frontend build
 
 ################## PRODUCTION #########################################
-FROM nginx:alpine AS runner
+FROM nginx:alpine AS prod
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/frontend/dist /usr/share/nginx/html
-EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

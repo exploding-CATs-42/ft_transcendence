@@ -16,25 +16,36 @@ COPY backend/package.json ./backend/
 COPY packages/contracts/package.json ./packages/contracts/
 COPY packages/game/package.json ./packages/game/
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --filter 'backend...'
 
 COPY backend/ ./backend/
 COPY packages/ ./packages/
 
-RUN pnpm --filter backend prisma:generate && pnpm --filter backend prisma:deploy && pnpm --filter backend build
+RUN pnpm --filter @exploding-cats/game-core build
+RUN pnpm --filter @exploding-cats/contracts build
+
+RUN pnpm --filter backend prisma:generate && pnpm --filter backend build
+
+################## PRODUCTION DEPS #########################################
+FROM base AS prod-deps
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY backend/package.json ./backend/
+COPY packages/contracts/package.json ./packages/contracts/
+COPY packages/game/package.json ./packages/game/
+
+RUN pnpm install --frozen-lockfile --prod --filter 'backend...'
 
 ################## PRODUCTION #########################################
-FROM node:24-alpine AS runner
-RUN corepack enable
+FROM node:24-alpine AS prod
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json turbo.json ./
-COPY backend/package.json ./backend/
-
-RUN pnpm install --frozen-lockfile --filter backend
-
+COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/backend/dist ./backend/dist
-COPY --from=build /app/backend/prisma ./backend/prisma
+COPY --from=prod-deps /app/backend/node_modules ./backend/node_modules
+COPY --from=build /app/packages/game/dist ./packages/game/dist
+COPY --from=prod-deps /app/packages/game/node_modules ./packages/game/node_modules
+COPY --from=build /app/packages/contracts/dist ./packages/contracts/dist
+COPY --from=prod-deps /app/packages/contracts/node_modules ./packages/contracts/node_modules
 
 WORKDIR /app/backend
-CMD ["sh", "-c", "pnpm prisma:deploy && node dist/main.js"]
+CMD ["node", "dist/main.mjs"]
