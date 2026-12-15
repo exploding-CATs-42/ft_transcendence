@@ -9,7 +9,7 @@ import {
   saveStoredAccessToken,
 } from "./authTokenStorage";
 
-const { VITE_API_BASE_URL } = import.meta.env;
+const API_BASE_URL = "/api";
 
 type RetriableAxiosRequestConfig = InternalAxiosRequestConfig & {
   _retry?: boolean;
@@ -24,7 +24,7 @@ let onAccessTokenRefresh: ((accessToken: string) => void) | null = null;
 let onSessionExpired: (() => void) | null = null;
 
 export const api = axios.create({
-  baseURL: VITE_API_BASE_URL,
+  baseURL: API_BASE_URL,
   withCredentials: true,
 });
 
