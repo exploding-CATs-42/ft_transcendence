@@ -2,9 +2,10 @@
   "name": "@exploding-cats/game-core",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./dist/index.mjs"
   },
   "scripts": {
+    "build": "tsdown",
     "typecheck": "tsc --noEmit -p tsconfig.package.json",
     "lint:fix": "eslint --fix ./src",
     "lint:check": "eslint ./src",
@@ -21,6 +22,7 @@
     "eslint": "^9.39.4",
     "prettier": "^3.8.1",
     "ts-morph": "^28.0.0",
+    "tsdown": "^0.22.2",
     "tsx": "^4.21.0",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.57.2",

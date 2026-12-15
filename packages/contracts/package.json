@@ -5,6 +5,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "build": "tsdown",
     "typecheck": "tsc --noEmit -p tsconfig.package.json",
     "lint:fix": "eslint --fix ./src",
     "lint:check": "eslint ./src",
@@ -20,6 +21,7 @@
     "@types/node": "^25.6.0",
     "eslint": "^9.39.4",
     "prettier": "^3.8.1",
+    "tsdown": "^0.22.2",
     "typescript": "5.9.3",
     "typescript-eslint": "^8.57.2"
   }
