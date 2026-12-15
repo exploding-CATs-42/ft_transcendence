@@ -1,4 +1,5 @@
-COMPOSE = docker compose --env-file infra/env/.env -f infra/docker/compose.dev.yml
+COMPOSE = sudo docker compose --env-file infra/env/.env -f infra/docker/compose.dev.yml
+COMPOSE_PROD = sudo docker compose --env-file infra/env/.env -f infra/docker/compose.prod.yml
 
 BACKEND_WD = -w /app/backend
 
@@ -242,6 +243,30 @@ help: ## Show available make commands
 		}' $(MAKEFILE_LIST)
 	@echo ""
 
+## -------------------------
+## Production lifecycle
+## -------------------------
+
+prod: ## Build and launch the entire production stack
+	$(COMPOSE_PROD) up --build -d --remove-orphans
+
+prod-build: ## Build all production images
+	$(COMPOSE_PROD) build
+
+prod-up: ## Start production containers
+	$(COMPOSE_PROD) up -d --remove-orphans
+
+prod-down: ## Stop production containers
+	$(COMPOSE_PROD) down
+
+prod-ps: ## Show production containers
+	$(COMPOSE_PROD) ps
+
+prod-logs: ## Follow production logs
+	$(COMPOSE_PROD) logs -f
+
+## -------------------------------------
+
 .PHONY: help all up build setup down re ps clean \
 logs logs-backend logs-frontend logs-nginx logs-postgres \
 backend-shell frontend-shell db-shell \
@@ -251,4 +276,5 @@ test-backend test-orm test-attack \
 format-check format-fix format-check-frontend format-fix-frontend format-check-backend format-fix-backend \
 lint-check lint-fix lint-check-frontend lint-fix-frontend lint-check-backend lint-fix-backend \
 typecheck typecheck-frontend typecheck-backend \
-code-quality-check code-quality-fix volumes alerts-up alerts-down alerts-status
+code-quality-check code-quality-fix volumes alerts-up alerts-down alerts-status \
+prod prod-build prod-up prod-down prod-ps prod-logs
