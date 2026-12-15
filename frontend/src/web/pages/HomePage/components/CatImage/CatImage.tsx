@@ -1,3 +1,8 @@
+import catMobile from "assets/images/cat/cat-mobile.png";
+import catTablet from "assets/images/cat/cat-tablet.png";
+import catLaptop from "assets/images/cat/cat-laptop.png";
+import catDesktop from "assets/images/cat/cat-desktop.png";
+
 interface Props {
   className?: string;
 }
@@ -6,12 +11,12 @@ const CatImage = ({ className }: Props) => {
   return (
     <img
       className={className}
-      src="/src/web/assets/images/cat/cat-mobile.png"
-      srcSet="
-    /src/web/assets/images/cat/cat-mobile.png 328w,
-    /src/web/assets/images/cat/cat-tablet.png 465w,
-    /src/web/assets/images/cat/cat-laptop.png 651w,
-    /src/web/assets/images/cat/cat-desktop.png 708w"
+      src={catMobile}
+      srcSet={`
+    ${catMobile} 328w,
+    ${catTablet} 465w,
+    ${catLaptop} 651w,
+    ${catDesktop} 708w`}
       sizes="
     (max-width: 767px) 328px,
     (max-width: 1439px) 465px,

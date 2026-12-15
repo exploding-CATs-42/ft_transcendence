@@ -134,7 +134,7 @@ body {
   color: var(--off-white);
 
   background-color: var(--exploding-kittens);
-  background-image: url("/src/web/assets/images/background/background-mobile.png");
+  background-image: url("../assets/images/background/background-mobile.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -142,19 +142,19 @@ body {
 
 @media only screen and (min-width: 768px) {
   body {
-    background-image: url("/src/web/assets/images/background/background-tablet.png");
+    background-image: url("../assets/images/background/background-tablet.png");
   }
 }
 
 @media only screen and (min-width: 1440px) {
   body {
-    background-image: url("/src/web/assets/images/background/background-laptop.png");
+    background-image: url("../assets/images/background/background-laptop.png");
   }
 }
 
 @media only screen and (min-width: 1920px) {
   body {
-    background-image: url("/src/web/assets/images/background/background-desktop.png");
+    background-image: url("../assets/images/background/background-desktop.png");
   }
 }
 
